@@ -101,14 +101,14 @@ Trabaja solo con el departamento de [su departamento]. Recorta primero los dos r
 
 ## Paso 9 · Junten todo en un tablero
 
-El producto final es **un tablero (dashboard)**: una sola página con sus tres mapas, todos con zoom como en Google Maps. Así se ve el del instructor: <https://alexanderquispe.github.io/claude-code-research-clase3/respaldo/salidas/dashboard.html>
+El producto final es **un tablero (dashboard)**: una sola página con sus mapas, todos con zoom como en Google Maps. Así se ve el del instructor: <https://alexanderquispe.github.io/claude-code-research-clase3/respaldo/salidas/dashboard.html>
 
 ```
-Arma un tablero en un solo archivo index.html, en la raíz del repositorio, usando folium. Debe tener un título, cuatro cifras clave arriba y mis tres mapas, uno debajo del otro, todos con zoom y OpenStreetMap de fondo: 1) los puntos de compromisos; 2) la coropleta por departamento, que muestre el dato al pasar el cursor; 3) mi región, con la grilla de población como una capa y el cambio por distrito como otra capa que se prende y se apaga. Al pie, las fuentes. Ábrelo en mi navegador.
+Arma un tablero en un solo archivo index.html, en la raíz del repositorio, usando folium. Debe tener un título, cuatro cifras clave arriba y mis mapas, uno debajo del otro, todos con zoom y OpenStreetMap de fondo: 1) los puntos de compromisos; 2) un mapa de calor de esos mismos puntos, para ver dónde se concentran; 3) la coropleta por departamento, que muestre el dato al pasar el cursor; 4) mi región, con la grilla de población como una capa y el cambio por distrito como otra capa que se prende y se apaga. Al pie, las fuentes. Ábrelo en mi navegador.
 ```
 
 **Qué va a pasar:** Claude reutiliza los datos ya limpios de los pasos anteriores y genera una página que se abre con doble clic.
-**Revisen:** los tres mapas responden a la rueda del ratón y a los botones + y −; las cifras de arriba coinciden con las que verificaron en los pasos 5, 7 y 8; en el tercer mapa las capas se prenden y se apagan.
+**Revisen:** todos los mapas responden a la rueda del ratón y a los botones + y −; las cifras de arriba coinciden con las que verificaron en los pasos 5, 7 y 8; en el tercer mapa las capas se prenden y se apagan.
 **Si un mapa sale en blanco:** «el mapa 2 no se ve en el tablero, revísalo».
 
 ## Paso 10 · Publiquen y entreguen

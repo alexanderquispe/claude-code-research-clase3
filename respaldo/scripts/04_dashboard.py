@@ -1,7 +1,7 @@
-"""Paso 9 - un tablero (dashboard) en un solo HTML con los tres mapas, todos con zoom.
-Puntos, coropleta por departamento y celdas + indicadores por distrito de Apurímac."""
+"""Paso 9 - un tablero (dashboard) en un solo HTML con los mapas, todos con zoom.
+Puntos, mapa de calor, coropleta por departamento y celdas + indicadores por distrito de Apurímac."""
 import unicodedata, numpy as np, pandas as pd, geopandas as gpd, rasterio, folium, branca.colormap as bc
-from folium.plugins import MarkerCluster
+from folium.plugins import MarkerCluster, HeatMap
 from rasterio.mask import mask
 from rasterstats import zonal_stats
 from matplotlib import cm
@@ -43,6 +43,10 @@ for _, r in df.iterrows():
     folium.CircleMarker([r["LATITUD"], r["LONGITUD"]], radius=6, weight=1, color="#0E7C86", fill=True, fill_opacity=0.8,
                         popup=folium.Popup(f"<b>{str(r['NOMBRE DEL CASO']).strip()[:90]}</b><br>{r['REGIÓN']} · {r['PROVINCIA']}<br>{r['TIPO DE COMPROMISO']}", max_width=300)).add_to(grupo)
 
+# ---------- mapa de calor: los mismos puntos, vistos como concentración
+mc = folium.Map(location=[-9.5, -75], zoom_start=5)
+HeatMap(df[["LATITUD", "LONGITUD"]].values.tolist(), radius=24, blur=18, min_opacity=0.4).add_to(mc)
+
 # ---------- mapa 2: coropleta
 m2 = folium.Map(location=[-9.5, -75], zoom_start=5)
 esc2 = bc.LinearColormap(["#CDEBEC", "#2E97A0", "#0B5D66"], vmin=0, vmax=float(dep["compromisos"].max()), caption="Compromisos abiertos")
@@ -80,11 +84,12 @@ main{{max-width:1200px;margin:0 auto;padding:24px}} .cifras{{display:grid;grid-t
 .cifra{{background:#fff;border:1px solid #D2DCE5;border-radius:12px;padding:14px 16px}} .cifra b{{display:block;font-size:30px}} .cifra span{{font-size:14px;color:#55627A}}
 section{{background:#fff;border:1px solid #D2DCE5;border-radius:14px;padding:18px;margin-bottom:24px}} h2{{margin:0 0 4px;font-size:22px}} section p{{margin:0 0 12px;color:#55627A}}
 footer{{max-width:1200px;margin:0 auto;padding:0 24px 32px;font-size:13px;color:#55627A}}</style></head><body>
-<header><h1>Tablero de mapas: diálogo y población</h1><p>Tres mapas con zoom: puntos, polígonos y celdas. Hecho con folium, geopandas y rasterio.</p></header><main>
+<header><h1>Tablero de mapas: diálogo y población</h1><p>Cuatro mapas con zoom: puntos, calor, polígonos y celdas. Hecho con folium, geopandas y rasterio.</p></header><main>
 <div class="cifras">{''.join(f'<div class="cifra"><b>{a}</b><span>{b}</span></div>' for a, b in cifras)}</div>
 <section><h2>1 · Dónde están los compromisos</h2><p>Un punto por compromiso. Acerquen el mapa y toquen un punto.</p>{marco(m1)}</section>
-<section><h2>2 · Compromisos por departamento</h2><p>Pasen el cursor por un departamento. En gris, sin compromisos registrados.</p>{marco(m2)}</section>
-<section><h2>3 · Apurímac: población por celda y cambio por distrito</h2><p>Usen el control de capas para cambiar entre la grilla de 1 km y el cambio 2000-2020 por distrito.</p>{marco(m3)}</section>
+<section><h2>2 · Dónde se concentran: mapa de calor</h2><p>Los mismos 506 puntos. Cuanto más cálido el color, más compromisos alrededor. Al acercarse, la mancha se separa.</p>{marco(mc)}</section>
+<section><h2>3 · Compromisos por departamento</h2><p>Pasen el cursor por un departamento. En gris, sin compromisos registrados.</p>{marco(m2)}</section>
+<section><h2>4 · Apurímac: población por celda y cambio por distrito</h2><p>Usen el control de capas para cambiar entre la grilla de 1 km y el cambio 2000-2020 por distrito.</p>{marco(m3)}</section>
 </main><footer>Fuentes: PCM (datos abiertos, junio 2026), GADM 4.1 y WorldPop (1 km). WorldPop es una estimación, no un censo.</footer></body></html>"""
 open("salidas/dashboard.html", "w", encoding="utf-8").write(pagina)
 import os; print("Guardado: salidas/dashboard.html,", round(os.path.getsize("salidas/dashboard.html") / 1e6, 2), "MB |", cifras)

@@ -12,7 +12,7 @@ El trabajo es **individual** y **desde cero**: no hay zip de insumos. Cada parti
 | 2 | Polígonos: un contorno por departamento | geopandas | Una coropleta en PNG |
 | 3 | Celdas: una grilla de 1 km sobre el territorio | rasterio | Indicadores de población por distrito de **una región** y su mapa |
 
-El producto final es **un tablero**: una sola página con los tres mapas, todos con zoom, publicada con GitHub Pages. **[Vean el del instructor](https://alexanderquispe.github.io/claude-code-research-clase3/respaldo/salidas/dashboard.html)**.
+El producto final es **un tablero**: una sola página con los tres mapas y un mapa de calor, todos con zoom, publicada con GitHub Pages. **[Vean el del instructor](https://alexanderquispe.github.io/claude-code-research-clase3/respaldo/salidas/dashboard.html)**.
 
 ## Cómo empezar
 

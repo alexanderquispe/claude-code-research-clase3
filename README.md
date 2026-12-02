@@ -12,11 +12,13 @@ El trabajo es **individual** y **desde cero**: no hay zip de insumos. Cada parti
 | 2 | Polígonos: un contorno por departamento | geopandas | Una coropleta en PNG |
 | 3 | Celdas: una grilla de 1 km sobre el territorio | rasterio | Indicadores de población por distrito de **una región** y su mapa |
 
+El producto final es **un tablero**: una sola página con los tres mapas, todos con zoom, publicada con GitHub Pages. **[Vean el del instructor](https://alexanderquispe.github.io/claude-code-research-clase3/respaldo/salidas/dashboard.html)**.
+
 ## Cómo empezar
 
 1. Abran Claude Cowork con acceso a su carpeta de Documentos.
-2. Sigan la **[guía paso a paso](GUIA.md)**: nueve pasos, cada uno con el pedido para copiar y lo que deben revisar.
-3. Al terminar, peguen su enlace en el **[issue de entrega](https://github.com/alexanderquispe/claude-code-research-clase3/issues/1)**.
+2. Sigan la **[guía paso a paso](GUIA.md)**: diez pasos, cada uno con el pedido para copiar y lo que deben revisar.
+3. Al terminar, peguen sus enlaces en el **[issue de entrega](https://github.com/alexanderquispe/claude-code-research-clase3/issues/1)**.
 
 ## De dónde sale cada dato
 
@@ -36,7 +38,7 @@ Para explorar más: <https://gadm.org/download_country.html> (todos los países)
 
 | Archivo o carpeta | Contenido |
 |---|---|
-| [`GUIA.md`](GUIA.md) | Los nueve pasos del ejercicio, con los pedidos listos para copiar |
+| [`GUIA.md`](GUIA.md) | Los diez pasos del ejercicio, con los pedidos listos para copiar |
 | [`respaldo/`](respaldo) | Programas y resultados del instructor, para quien se quede atascado. Vienen **sin verificar**, a propósito |
 
 ## Fuentes y licencias

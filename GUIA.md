@@ -1,6 +1,6 @@
 # Guía paso a paso — Clase 3
 
-Nueve pasos. En cada uno: el **pedido** para copiar en Claude Cowork, **qué va a pasar** y **qué revisar** para saber que salió bien.
+Diez pasos. En cada uno: el **pedido** para copiar en Claude Cowork, **qué va a pasar** y **qué revisar** para saber que salió bien.
 
 Hagan primero la versión mínima de cada mapa. Si les queda tiempo, elijan **una** variante.
 
@@ -8,9 +8,9 @@ Hagan primero la versión mínima de cada mapa. Si les queda tiempo, elijan **un
 |---|---|---|
 | Durante la exposición | 1 y 2 | |
 | 1 · Puntos | 3 a 5 | 30 min |
-| 2 · Polígonos | 6 y 7 | 25 min |
-| 3 · Celdas | 8 | 25 min |
-| 4 · Publicar | 9 | 10 min |
+| 2 · Polígonos | 6 y 7 | 20 min |
+| 3 · Celdas | 8 | 20 min |
+| 4 · Tablero y publicación | 9 y 10 | 20 min |
 
 ---
 
@@ -99,12 +99,24 @@ Trabaja solo con el departamento de [su departamento]. Recorta primero los dos r
 **Variantes:** compromisos por cada 10 000 habitantes, usando esta población · el mapa de la grilla recortada, en escala logarítmica.
 **Al terminar:** «guarda la versión con el mensaje indicadores por distrito».
 
-## Paso 9 · Publiquen y entreguen
+## Paso 9 · Junten todo en un tablero
+
+El producto final es **un tablero (dashboard)**: una sola página con sus tres mapas, todos con zoom como en Google Maps. Así se ve el del instructor: <https://alexanderquispe.github.io/claude-code-research-clase3/respaldo/salidas/dashboard.html>
 
 ```
-Escribe un README.md que explique qué hay en este repositorio: los tres mapas, las fuentes con su dirección y fecha de descarga, y los errores que encontré al verificar. Muestra en el README los dos PNG. Guarda la versión y publica el repositorio en mi cuenta de GitHub como público. Dame el enlace.
+Arma un tablero en un solo archivo index.html, en la raíz del repositorio, usando folium. Debe tener un título, cuatro cifras clave arriba y mis tres mapas, uno debajo del otro, todos con zoom y OpenStreetMap de fondo: 1) los puntos de compromisos; 2) la coropleta por departamento, que muestre el dato al pasar el cursor; 3) mi región, con la grilla de población como una capa y el cambio por distrito como otra capa que se prende y se apaga. Al pie, las fuentes. Ábrelo en mi navegador.
 ```
 
-**Revisen:** los dos mapas se ven en la portada del repositorio; no hay ningún `.tif` ni la carpeta `.venv`. Lean el README antes de publicar: lo firman ustedes.
+**Qué va a pasar:** Claude reutiliza los datos ya limpios de los pasos anteriores y genera una página que se abre con doble clic.
+**Revisen:** los tres mapas responden a la rueda del ratón y a los botones + y −; las cifras de arriba coinciden con las que verificaron en los pasos 5, 7 y 8; en el tercer mapa las capas se prenden y se apagan.
+**Si un mapa sale en blanco:** «el mapa 2 no se ve en el tablero, revísalo».
 
-**Entrega:** peguen su enlace en el [issue de entrega](https://github.com/alexanderquispe/claude-code-research-clase3/issues/1).
+## Paso 10 · Publiquen y entreguen
+
+```
+Escribe un README.md que explique qué hay en este repositorio: el tablero, los tres mapas, las fuentes con su dirección y fecha de descarga, y los errores que encontré al verificar. Guarda la versión, publica el repositorio en mi cuenta de GitHub como público y activa GitHub Pages desde la rama main para que el tablero se vea en un enlace. Dame los dos enlaces: el del repositorio y el del tablero.
+```
+
+**Revisen:** el enlace del tablero abre en una ventana privada (puede tardar un par de minutos la primera vez); no hay ningún `.tif` ni la carpeta `.venv` en el repositorio. Lean el README antes de publicar: lo firman ustedes.
+
+**Entrega:** peguen sus dos enlaces en el [issue de entrega](https://github.com/alexanderquispe/claude-code-research-clase3/issues/1).
